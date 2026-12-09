@@ -1,5 +1,22 @@
 let renderReportCharts = () => {};
 
+function formatRegistroFecha() {
+  const el = document.getElementById("registro-fecha");
+  const rawUtc = el?.dataset.utc?.trim();
+  if (!rawUtc) return;
+
+  const isoUtc = rawUtc.includes("T")
+    ? (rawUtc.endsWith("Z") ? rawUtc : `${rawUtc}Z`)
+    : `${rawUtc.replace(" ", "T")}Z`;
+
+  const date = new Date(isoUtc);
+  if (isNaN(date)) return;
+
+  const pad = (n) => String(n).padStart(2, "0");
+  el.textContent = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ` +
+                    `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+}
+
 function parseVadPoints() {
   const vadDataEl = document.getElementById("vad-data");
   if (!vadDataEl || !vadDataEl.textContent.trim()) return [];
@@ -12,6 +29,8 @@ function parseVadPoints() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  formatRegistroFecha();
+
   try {
     const vadPoints = parseVadPoints();
 
@@ -251,6 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
 async function downloadReport() {
   const btn = document.querySelector(".btn-download");
   try {
+    formatRegistroFecha();
     renderReportCharts();
 
     if (btn) {

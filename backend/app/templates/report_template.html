@@ -19,7 +19,11 @@
       <div><strong>Participante:</strong> {{ user_profile.pseudonym }}</div>
       <div><strong>Edad:</strong> {{ user_profile.age }} {% if user_profile.age != 'N/A' %}años{% endif %}</div>
       <div><strong>Género:</strong> {{ user_profile.gender }}</div>
-      <div><strong>Registro:</strong> {{ user_profile.created_at }}</div>
+      <div><strong>Registro:</strong> 
+        <span id="registro-fecha" data-utc="{{ user_profile.created_at }}">
+          {{ user_profile.created_at }}
+        </span>
+      </div>
   </div>
 
   {% if critical_count > 0 %}
