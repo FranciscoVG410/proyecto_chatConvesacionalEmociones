@@ -1,5 +1,13 @@
 let assignedPseudonym = "";
 
+function getLocalDeviceTimestamp() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ` +
+         `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+}
+
 function showNewForm() {
   document.getElementById("modeSelector").style.display = "none";
   document.getElementById("newParticipantForm").style.display = "block";
@@ -72,7 +80,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const payload = {
         pseudonym: assignedPseudonym,
         age: parsedAge,
-        gender: genderVal
+        gender: genderVal,
+        created_at: getLocalDeviceTimestamp()
       };
 
       try {
